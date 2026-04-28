@@ -1,3 +1,10 @@
 export { UniqueId } from './UniqueId';
 export { Email } from './Email';
 export { UserName } from './UserName';
+export { Sku } from './Sku';
+export { ProductName } from './ProductName';
+export { Brand } from './Brand';
+export { Price } from './Price';
+export { Stock } from './Stock';
+export { Category, PRODUCT_CATEGORIES } from './Category';
+export type { CategoryValue } from './Category';

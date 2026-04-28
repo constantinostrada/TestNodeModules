@@ -30,6 +30,17 @@ export default function HomePage(): ReactNode {
           <Endpoint method="GET"    path="/api/users/:id"     desc="Get user by ID" />
           <Endpoint method="PATCH"  path="/api/users/:id"     desc="Update a user" />
           <Endpoint method="DELETE" path="/api/users/:id"     desc="Delete a user" />
+          <Endpoint method="GET"    path="/api/products"      desc="List all products" />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>📦 Screens</h2>
+        <p className={styles.sectionDesc}>
+          Browse the product catalogue with search, category filter and critical-stock toggle.
+        </p>
+        <div className={styles.endpointGrid}>
+          <Endpoint method="PAGE" path="/inventory" desc="Inventory table (TanStack Table)" />
         </div>
       </section>
 

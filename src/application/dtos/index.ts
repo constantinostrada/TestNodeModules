@@ -5,3 +5,5 @@ export type {
   GetUserByIdDto,
   DeleteUserDto,
 } from './UserDto';
+
+export type { ProductDto, GetProductByIdDto, StockStatus } from './ProductDto';

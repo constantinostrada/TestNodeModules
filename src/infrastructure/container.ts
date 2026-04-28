@@ -16,6 +16,7 @@
  */
 
 import { InMemoryUserRepository } from './repositories/InMemoryUserRepository';
+import { InMemoryProductRepository } from './repositories/InMemoryProductRepository';
 import { UuidGenerator } from './id/UuidGenerator';
 import { ConsoleLogger } from './logger/ConsoleLogger';
 
@@ -24,11 +25,13 @@ import { GetUserByIdUseCase } from '@/application/use-cases/GetUserByIdUseCase';
 import { GetAllUsersUseCase } from '@/application/use-cases/GetAllUsersUseCase';
 import { UpdateUserUseCase } from '@/application/use-cases/UpdateUserUseCase';
 import { DeleteUserUseCase } from '@/application/use-cases/DeleteUserUseCase';
+import { GetAllProductsUseCase } from '@/application/use-cases/GetAllProductsUseCase';
 
 // ─── Singletons ──────────────────────────────────────────────────────────────
-// Shared instances — swap InMemoryUserRepository for a real DB repo here.
+// Shared instances — swap In-Memory repositories for real DB repos here.
 
 const userRepository = new InMemoryUserRepository();
+const productRepository = new InMemoryProductRepository();
 const idGenerator = new UuidGenerator();
 const logger = new ConsoleLogger();
 
@@ -40,6 +43,7 @@ export const container = {
   getAllUsers: new GetAllUsersUseCase(userRepository, logger),
   updateUser: new UpdateUserUseCase(userRepository, logger),
   deleteUser: new DeleteUserUseCase(userRepository, logger),
+  getAllProducts: new GetAllProductsUseCase(productRepository, logger),
 } as const;
 
 export type Container = typeof container;
