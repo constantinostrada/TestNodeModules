@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { ValidationException } from '@/domain/exceptions/ValidationException';
 import { NotFoundException } from '@/domain/exceptions/NotFoundException';
+import { ConflictException } from '@/domain/exceptions/ConflictException';
 import { DomainException } from '@/domain/exceptions/DomainException';
 
 /**
@@ -51,6 +52,13 @@ export function handleError(error: unknown): NextResponse<ApiErrorResponse> {
     return NextResponse.json(
       { success: false, error: { code: 'NOT_FOUND', message: error.message } },
       { status: 404 },
+    );
+  }
+
+  if (error instanceof ConflictException) {
+    return NextResponse.json(
+      { success: false, error: { code: 'CONFLICT', message: error.message } },
+      { status: 409 },
     );
   }
 
