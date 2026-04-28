@@ -3,3 +3,4 @@ export { GetUserByIdUseCase } from './GetUserByIdUseCase';
 export { GetAllUsersUseCase } from './GetAllUsersUseCase';
 export { UpdateUserUseCase } from './UpdateUserUseCase';
 export { DeleteUserUseCase } from './DeleteUserUseCase';
+export { ListProductsUseCase } from './ListProductsUseCase';
